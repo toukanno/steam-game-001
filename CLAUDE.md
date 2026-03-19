@@ -2,39 +2,59 @@
 
 ## Project Overview
 
-**steam-game-001** is a Steam game project in its initial development phase. The repository currently contains only foundational scaffolding and is ready for active development.
+**steam-game-001** is a Steam game project built with **Vite + React** and deployed to **Vercel**.
+
+## Tech Stack
+
+- **Framework:** React 19 with Vite 8
+- **Language:** JavaScript (JSX)
+- **Linting:** ESLint 9 with React Hooks and React Refresh plugins
+- **Deployment:** Vercel
+- **Package Manager:** npm
 
 ## Repository Structure
 
 ```
 steam-game-001/
-├── CLAUDE.md          # This file — AI assistant guide
-└── README.md          # Project description
+├── public/              # Static assets served as-is
+├── src/
+│   ├── assets/          # Importable assets (images, etc.)
+│   ├── App.jsx          # Root application component
+│   ├── App.css          # App-level styles
+│   ├── main.jsx         # Entry point — mounts React app
+│   └── index.css        # Global styles
+├── index.html           # HTML entry point (Vite uses this)
+├── package.json         # Dependencies and scripts
+├── vite.config.js       # Vite configuration
+├── eslint.config.js     # ESLint flat config
+├── vercel.json          # Vercel deployment settings
+├── CLAUDE.md            # This file
+└── README.md            # Project description
 ```
 
-> **Note:** This project is in early setup. Structure will evolve as development progresses. Update this file as new directories, build systems, and conventions are added.
+## Development Commands
 
-## Development Setup
+```bash
+npm install          # Install dependencies
+npm run dev          # Start dev server (http://localhost:5173)
+npm run build        # Production build → dist/
+npm run preview      # Preview production build locally
+npm run lint         # Run ESLint
+```
 
-No build system, dependency manager, or tooling has been configured yet. When they are added, document:
-- Language/engine and version requirements
-- How to install dependencies
-- How to build the project
-- How to run the game locally
+## Deployment
 
-## Testing
-
-No testing framework is configured yet. When one is added, document:
-- How to run tests
-- Test file naming conventions
-- Coverage requirements
+- **Platform:** Vercel
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- SPA routing is configured via `vercel.json` rewrites
 
 ## Code Conventions
 
-No linting or formatting tools are configured yet. When established, document:
-- Code style and linting rules
-- Naming conventions
-- File organization patterns
+- **Components:** PascalCase `.jsx` files (e.g., `App.jsx`)
+- **Styles:** CSS files co-located with components
+- **ESLint:** Flat config format (`eslint.config.js`)
+- Run `npm run lint` before committing
 
 ## Git Workflow
 
@@ -43,13 +63,10 @@ No linting or formatting tools are configured yet. When established, document:
 - Write clear, descriptive commit messages
 - Keep commits focused on a single change
 
-## CI/CD
-
-No CI/CD pipeline is configured yet.
-
 ## Key Reminders for AI Assistants
 
-- This is a greenfield project — confirm with the user before making major architectural decisions
 - Read existing files before modifying them
+- Run `npm run build` to verify changes compile correctly
+- Run `npm run lint` to check for lint errors
 - Keep changes minimal and focused on what was requested
-- Update this CLAUDE.md when significant project infrastructure is added (build system, test framework, dependencies, etc.)
+- Update this CLAUDE.md when significant project infrastructure changes
